@@ -1,0 +1,17 @@
+{
+	"_comment": "Unlockables. cost is in banked stardust. Suits and trails are cosmetic. Star maps change the galaxy that runs are generated in.",
+	"maps": [
+		{"id": "map_spiral", "name": "Home Spiral", "cost": 0, "text": "A calm arm of the galaxy. Asteroids are rare."},
+		{"id": "map_reach", "name": "Lavender Reach", "cost": 120, "text": "Rarer worlds sooner, quicker orbits, more asteroids."}
+	],
+	"suits": [
+		{"id": "suit_classic", "name": "Classic White", "cost": 0, "suit": "F4F7FF", "visor": "7DD5FF", "pack": "C6AAFF"},
+		{"id": "suit_sunrise", "name": "Sunrise", "cost": 30, "suit": "F8C66C", "visor": "101629", "pack": "E8703A"},
+		{"id": "suit_orchid", "name": "Orchid", "cost": 80, "suit": "C6AAFF", "visor": "F8C66C", "pack": "7DD5FF"}
+	],
+	"trails": [
+		{"id": "trail_spark", "name": "Spark Line", "cost": 0, "style": "line", "color": "7DD5FF"},
+		{"id": "trail_beads", "name": "Star Beads", "cost": 40, "style": "beads", "color": "F8C66C"},
+		{"id": "trail_ribbon", "name": "Aurora Ribbon", "cost": 100, "style": "ribbon", "color": "C6AAFF"}
+	]
+}

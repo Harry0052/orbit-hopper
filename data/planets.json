@@ -1,0 +1,39 @@
+{
+	"_comment": "Planet kinds (the 10 discovery labels), star maps (sectors) and the fixed 6-planet practice route. size: small|medium|large. gravity: light|strong. from = first hop index a kind may appear at; weight = relative chance. chime = scale degree of the capture chime. Practice positions are world pixels (x right, y up is negative).",
+	"kinds": [
+		{"id": "pebble", "name": "Pebble Moon", "size": "small", "gravity": "light", "look": "craters", "base": "9FB4C7", "accent": "6E8294", "chime": 0, "from": 0, "weight": 3,
+			"text": "A quiet little rock. Easy to circle, easy to leave."},
+		{"id": "mossball", "name": "Mossball", "size": "medium", "gravity": "light", "look": "patches", "base": "7BC98A", "accent": "4E9E6B", "chime": 2, "from": 0, "weight": 4,
+			"text": "Soft, green and slow. Something small is definitely growing on it."},
+		{"id": "sorbet", "name": "Sorbet Giant", "size": "large", "gravity": "light", "look": "stripes", "base": "F3B6C8", "accent": "C6AAFF", "chime": 4, "from": 1, "weight": 3,
+			"text": "A big, gentle swirl of pink and lavender. Hard to miss."},
+		{"id": "tidepool", "name": "Tidepool", "size": "medium", "gravity": "strong", "look": "caps", "base": "4FA9E0", "accent": "DDF3FF", "chime": 3, "from": 3, "weight": 3,
+			"text": "Mostly ocean. It pulls hard and spins you fast."},
+		{"id": "ember", "name": "Ember Seed", "size": "small", "gravity": "strong", "look": "cracks", "base": "E8703A", "accent": "F8C66C", "chime": 5, "from": 6, "weight": 2,
+			"text": "Tiny and fierce. One lap goes by in a blink."},
+		{"id": "lantern", "name": "Lantern World", "size": "medium", "gravity": "light", "look": "dots", "base": "8E78D6", "accent": "F8C66C", "chime": 6, "from": 8, "weight": 2,
+			"text": "Lit from within by a thousand tiny windows."},
+		{"id": "halo", "name": "Halo", "size": "medium", "gravity": "strong", "look": "ring", "base": "F8C66C", "accent": "7DD5FF", "chime": 9, "from": 9, "weight": 0, "ring": true,
+			"text": "A ringed world. Ride the ring and it tops up one fuel cell."},
+		{"id": "cocoa", "name": "Cocoa Giant", "size": "large", "gravity": "strong", "look": "swirl", "base": "A9744F", "accent": "E7C29A", "chime": 1, "from": 12, "weight": 2,
+			"text": "Huge, heavy and slow to forgive. Its pull reaches far."},
+		{"id": "frostbite", "name": "Frostbite", "size": "small", "gravity": "strong", "look": "frost", "base": "CFEFFF", "accent": "7DD5FF", "chime": 7, "from": 18, "weight": 2,
+			"text": "A frozen marble that whips you round at speed."},
+		{"id": "honeycomb", "name": "Honeycomb", "size": "large", "gravity": "light", "look": "hex", "base": "F0B63F", "accent": "B9801F", "chime": 8, "from": 24, "weight": 2,
+			"text": "Six-sided plains as far as the visor can see."}
+	],
+	"sectors": [
+		{"id": "map_spiral", "name": "Home Spiral", "seed_salt": 0, "from_scale": 1.0, "asteroid_from": 5, "asteroid_chance": [0.2, 0.55], "ring_every": [8, 11], "lap_scale": 1.0,
+			"space": "101629", "nebula": "24305C", "star": "F4F7FF"},
+		{"id": "map_reach", "name": "Lavender Reach", "seed_salt": 7919, "from_scale": 0.4, "asteroid_from": 2, "asteroid_chance": [0.4, 0.7], "ring_every": [7, 10], "lap_scale": 0.92,
+			"space": "1B1433", "nebula": "4A3384", "star": "F1E9FF"}
+	],
+	"practice": [
+		{"kind": "mossball", "pos": [0, 0]},
+		{"kind": "sorbet", "pos": [70, -215]},
+		{"kind": "pebble", "pos": [-55, -430]},
+		{"kind": "mossball", "pos": [60, -640]},
+		{"kind": "sorbet", "pos": [-40, -860]},
+		{"kind": "pebble", "pos": [50, -1075]}
+	]
+}
