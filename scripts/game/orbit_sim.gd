@@ -142,7 +142,7 @@ func preview() -> Dictionary:
 func outcome_at(at_angle: float, at_radius: float) -> Dictionary:
 	var p := current()
 	var st := GalaxyGen.tangent_at(p, at_angle, dir, at_radius)
-	var res := GalaxyGen.cast(st[0], st[1], p, _near(), _hopper_r, float(t["rescue_radius"]))
+	var res := GalaxyGen.cast(st[0], st[1], p, _near(), _hopper_r, float(t["rescue_radius"]), float(t["lost_x"]))
 	res["from"] = st[0]
 	res["dir"] = st[1]
 	res["fresh"] = str(res["type"]) == "capture" and not visited.has(int(res["planet"]))
@@ -205,7 +205,7 @@ func launch(instinct: bool = true) -> bool:
 	var st := GalaxyGen.tangent_at(p, angle, dir, radius)
 	flight_from = st[0]
 	flight_dir = st[1]
-	plan = GalaxyGen.cast(flight_from, flight_dir, p, _near(), _hopper_r, float(t["rescue_radius"]))
+	plan = GalaxyGen.cast(flight_from, flight_dir, p, _near(), _hopper_r, float(t["rescue_radius"]), float(t["lost_x"]))
 	travelled = 0.0
 	pos = flight_from
 	vel = flight_dir * float(p["launch_speed"])

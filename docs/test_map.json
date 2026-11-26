@@ -1,0 +1,47 @@
+{
+	"title": "Orbit Hopper",
+	"sweeps": [
+		{"label": "Galaxy fairness sweep (every pooled galaxy, both star maps)", "file": "docs/galaxy_report.txt", "prefixes": ["GALAXIES:", "AUTO-PLAYER:"], "ok_pattern": "\\b0 problems"}
+	],
+	"blueprint": [
+		{"id": "T01", "text": "Launching uses tangent from current orbit.",
+			"tests": ["test_orbit.gd::test_t01_launch_uses_the_tangent_of_the_current_orbit", "test_orbit.gd::test_t01_tangent_also_holds_while_the_orbit_is_still_snapping"],
+			"bot": ["T01 in the real game: the launch is a pure tangent"]},
+		{"id": "T02", "text": "Each planet capture is triggered once.",
+			"tests": ["test_orbit.gd::test_t02_each_planet_capture_is_triggered_once"], "bot": ["one hop, one capture (T02)"]},
+		{"id": "T03", "text": "No double score from re-entry.",
+			"tests": ["test_orbit.gd::test_t03_no_double_score_from_re_entry"]},
+		{"id": "T04", "text": "Preview aligns with sim within tolerance.",
+			"tests": ["test_orbit.gd::test_t04_preview_aligns_with_the_flight", "test_orbit.gd::test_t04_cast_agrees_with_brute_force_marching"],
+			"bot": ["T04 in the real game: the flight ended at the planet the preview pointed to"]},
+		{"id": "T05", "text": "Restarting clears gravity state.",
+			"tests": ["test_orbit.gd::test_t05_restarting_clears_gravity_state", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["retry starts a clean run in orbit (T05)"]},
+		{"id": "T06", "text": "All generated hops are reachable.",
+			"tests": ["test_galaxy.gd::test_t06_every_generated_hop_is_reachable", "test_galaxy.gd::test_t06_practice_route_is_reachable_and_generous", "test_galaxy.gd::test_the_reference_player_crosses_every_sampled_galaxy"]}
+	],
+	"matrix": [
+		{"case": "Cold start", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["home shows a PLAY button"]},
+		{"case": "First tutorial", "bot": ["first run starts in TUTORIAL state", "practice hands over to PLAYING", "tutorial completion is saved"]},
+		{"case": "Interruption / phone call", "how": "Simulated: the OS 'application paused' notification is sent mid-run. A real call needs a device.", "bot": ["backgrounding the app pauses the run"]},
+		{"case": "App background then resume", "bot": ["backgrounding the app pauses the run", "save is flushed on background"], "tests": ["test_kit.gd::test_flush_saves_every_change_even_without_commit", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Rapid double tapping", "tests": ["test_orbit.gd::test_tap_hold_and_stray_touches"], "bot": ["taps during the flight are ignored"]},
+		{"case": "Swipe off-screen", "how": "The soak drags touches past the bottom edge of the screen.", "soak": true},
+		{"case": "Orientation / aspect mismatch", "how": "Portrait is locked in the project settings; layouts are checked from 9:16 phones to a 3:4 tablet. Rotating a real device is in the manual plan.", "sizes": 4},
+		{"case": "30 fps vs 60 fps", "tests": ["test_orbit.gd::test_frame_rate_independence_30_vs_60_fps"]},
+		{"case": "Mute and reduced motion", "tests": ["test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute", "test_kit.gd::test_reduce_motion_switch_disables_slow_motion"], "bot": ["reduce-motion toggle switches on", "dragging the SFX slider lowers the volume"]},
+		{"case": "No connectivity", "how": "No script uses a network API and the Android export requests no network permission; every check here ran offline.", "tests": ["test_kit.gd::test_game_needs_no_network"]},
+		{"case": "Invalid save file", "tests": ["test_save_store.gd::test_corrupt_main_file_recovers_from_backup", "test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing", "test_save_store.gd::test_invalid_fields_are_repaired_field_by_field", "test_progress.gd::test_sanitize_repairs_bad_save_data"]},
+		{"case": "Full replay / reset", "tests": ["test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings", "test_orbit.gd::test_t05_restarting_clears_gravity_state"], "bot": ["confirming starts a fresh run"]},
+		{"case": "Completion twice in one frame", "tests": ["test_progress.gd::test_a_run_is_banked_exactly_once", "test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["stardust banked exactly once"]},
+		{"case": "Launch on small screen", "bot_label": "360x640"},
+		{"case": "Larger text", "large_text": true, "tests": ["test_kit.gd::test_larger_text_scales_fonts"]}
+	],
+	"not_tested": [
+		"Play on a physical phone or tablet: touch feel, real frame rate, heat and battery, real notches. The play-throughs use scripted touches on a software renderer.",
+		"Sound by ear. Levels, lengths and the loop seam were checked numerically only.",
+		"iOS export (needs macOS and Xcode) and release-signed Android builds.",
+		"The web build was exported but not opened in a browser for this report.",
+		"Device rotation, incoming calls and low-memory kills on real hardware (the app-pause path was simulated)."
+	]
+}

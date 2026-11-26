@@ -246,9 +246,16 @@ static func tangent_at(p: Dictionary, angle: float, dir: int, radius: float) -> 
 
 ## First thing a straight flight from `from` along unit vector `dir` meets:
 ##   {type: "capture" | "asteroid" | "lost", planet: index or -1, at: Vector2, dist: float}
-## The source planet never re-captures. "lost" is the edge of the rescue radius.
-static func cast(from: Vector2, dir: Vector2, source: Dictionary, planets: Array, hopper_r: float, rescue_r: float) -> Dictionary:
+## The source planet never re-captures. "lost" is the edge of the rescue radius
+## or of the corridor (|x| = lost_x), whichever comes first.
+static func cast(from: Vector2, dir: Vector2, source: Dictionary, planets: Array, hopper_r: float, rescue_r: float, lost_x: float = INF) -> Dictionary:
 	var best := {"type": "lost", "planet": -1, "at": from, "dist": _exit_distance(from, dir, source["pos"], rescue_r)}
+	# Nothing lives outside the corridor, so a flight that leaves it sideways is
+	# already lost: say so at once instead of after a long drift off-screen.
+	if absf(dir.x) > 0.000001 and lost_x < INF:
+		var side := (lost_x - from.x) / dir.x if dir.x > 0.0 else (-lost_x - from.x) / dir.x
+		if side >= 0.0 and side < float(best["dist"]):
+			best["dist"] = side
 	for p in planets:
 		if int(p["i"]) != int(source["i"]):
 			var d := _entry_distance(from, dir, p["pos"], float(p["capture_r"]))
@@ -300,7 +307,7 @@ func hop_window(a: Dictionary, b: Dictionary, dir: int, planets: Array) -> int:
 	var any_miss := false
 	for k in count:
 		var st := tangent_at(a, float(k) * step * float(dir), dir, float(a["orbit_r"]))
-		var res := cast(st[0], st[1], a, planets, hopper_r, rescue_r)
+		var res := cast(st[0], st[1], a, planets, hopper_r, rescue_r, float(_t["lost_x"]))
 		hits[k] = str(res["type"]) == "capture" and int(res["planet"]) >= int(b["i"])
 		if not hits[k]:
 			any_miss = true

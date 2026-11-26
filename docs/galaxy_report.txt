@@ -1,0 +1,8 @@
+Orbit Hopper - galaxy fairness sweep
+4.7.2-stable (official), 2026-11-24T23:39:01
+Minimum accepted launch window: 9 ticks (150 ms). Each hop is checked from both orbit directions.
+
+GALAXIES: 9600 hops checked across 80 galaxies, 0 problems, launch window 9 to 46 ticks (mean 17.7), 4041 asteroids
+AUTO-PLAYER: 9600 hops flown, 0 galaxies failed
+KINDS: sorbet 1187, tidepool 1143, mossball 1542, ember 776, halo 1049, pebble 1145, lantern 719, honeycomb 663, cocoa 695, frostbite 681
+generation 2.26 ms per planet, sweep 83 s

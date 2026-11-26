@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <g fill="#F8C66C" stroke="#070B17" stroke-width="6"><circle cx="604" cy="420" r="12"/><circle cx="648" cy="376" r="12"/></g>
+  <g transform="translate(500 524) rotate(-45) scale(11.5)">
+    <path d="M-11 -3.5 L-11 3.5 L-25 0 Z" fill="#F8C66C"/><path d="M-11 -2 L-11 2 L-18.5 0 Z" fill="#F4F7FF"/>
+    <rect x="-10.5" y="-6.5" width="8" height="13" rx="3" fill="#070B17"/><rect x="-9.2" y="-5.2" width="5.5" height="10.4" rx="2" fill="#C6AAFF"/>
+    <g stroke-linecap="round"><line x1="-5" y1="3.2" x2="-11.5" y2="6.4" stroke="#070B17" stroke-width="5.6"/><line x1="-5" y1="3.2" x2="-11.5" y2="6.4" stroke="#F4F7FF" stroke-width="3"/>
+    <line x1="-5" y1="-3.2" x2="-11.5" y2="-6.4" stroke="#070B17" stroke-width="5.6"/><line x1="-5" y1="-3.2" x2="-11.5" y2="-6.4" stroke="#F4F7FF" stroke-width="3"/>
+    <line x1="-5.5" y1="0" x2="2" y2="0" stroke="#070B17" stroke-width="13"/><line x1="-5.5" y1="0" x2="2" y2="0" stroke="#F4F7FF" stroke-width="10.2"/></g>
+    <circle cx="4.5" cy="0" r="8.6" fill="#070B17"/><circle cx="4.5" cy="0" r="7" fill="#F4F7FF"/>
+    <ellipse cx="6.6" cy="0" rx="3.6" ry="4.8" fill="#070B17"/><ellipse cx="6.8" cy="0" rx="2.6" ry="3.8" fill="#7DD5FF"/><circle cx="7.6" cy="-1.6" r="1" fill="#FFFFFF" opacity="0.85"/>
+  </g>
+</svg>

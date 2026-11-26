@@ -272,6 +272,32 @@ func audit_touch_targets(min_size: float = 44.0) -> void:
 			fail("button '%s' is too small to touch: %s" % [b.name, r.size])
 
 
+## Whole-screen layout audit: touch targets, scrolling lists and text. Use it
+## on screens that are standing still (menus, dialogs, results).
+func audit_layout(min_size: float = 44.0) -> void:
+	audit_touch_targets(min_size)
+	var vp := App.viewport_size()
+	var view := Rect2(Vector2.ZERO, vp).grow(1.5)
+	for n in get_tree().root.find_children("*", "ScrollContainer", true, false):
+		var list := n as ScrollContainer
+		if not list.is_visible_in_tree() or _in_closing_modal(list):
+			continue
+		if not view.encloses(list.get_global_rect()):
+			fail("scrolling list '%s' is partly off-screen: %s (viewport %s)" % [list.name, list.get_global_rect(), vp])
+		if list.horizontal_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED:
+			for child in list.get_children():
+				if child is Control and not (child is ScrollBar) and (child as Control).size.x > list.size.x + 1.0:
+					fail("the content of list '%s' is wider than the list (%.0f > %.0f px): its right edge is cut off" % [list.name, (child as Control).size.x, list.size.x])
+	for n in get_tree().root.find_children("*", "Label", true, false):
+		var label := n as Label
+		if not label.is_visible_in_tree() or label.text.is_empty() or label.name == "DebugOverlay":
+			continue
+		if _scroll_parent(label) != null or _in_closing_modal(label) or label.get_global_transform().get_scale().x < 0.99:
+			continue
+		if not view.encloses(label.get_global_rect()):
+			fail("text '%s' is partly off-screen: %s (viewport %s)" % [label.text.left(40), label.get_global_rect(), vp])
+
+
 func _scroll_parent(c: Control) -> ScrollContainer:
 	var p := c.get_parent()
 	while p != null:

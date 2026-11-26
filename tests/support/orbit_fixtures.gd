@@ -75,7 +75,7 @@ static func count_events(sim: OrbitSim, type: String) -> int:
 
 ## Independent check of GalaxyGen.cast: march along the ray in small steps and
 ## report the first thing touched, using plain point-in-circle tests.
-static func march(from: Vector2, dir: Vector2, source: Dictionary, planets: Array, hopper_r: float, rescue_r: float, step: float = 0.25) -> Dictionary:
+static func march(from: Vector2, dir: Vector2, source: Dictionary, planets: Array, hopper_r: float, rescue_r: float, lost_x: float, step: float = 0.25) -> Dictionary:
 	var travelled := 0.0
 	while travelled < rescue_r * 2.5:
 		var p := from + dir * travelled
@@ -85,7 +85,7 @@ static func march(from: Vector2, dir: Vector2, source: Dictionary, planets: Arra
 			for rock in planet["asteroids"]:
 				if p.distance_to(rock["pos"]) <= float(rock["r"]) + hopper_r:
 					return {"type": "asteroid", "planet": -1, "dist": travelled}
-		if p.distance_to(source["pos"]) >= rescue_r:
+		if p.distance_to(source["pos"]) >= rescue_r or absf(p.x) >= lost_x:
 			return {"type": "lost", "planet": -1, "dist": travelled}
 		travelled += step
 	return {"type": "lost", "planet": -1, "dist": travelled}

@@ -22,6 +22,7 @@ run_x() { if [ -n "${DISPLAY:-}" ]; then "$@"; else xvfb-run -a -s "-screen 0 20
 	echo "Evidence collected: $(date -u '+%Y-%m-%d %H:%M UTC')"
 	echo "Engine: $("$GODOT" --version)"
 	echo "Renderer for play-tests: OpenGL Compatibility on Mesa llvmpipe (software), virtual display"
+	echo "Simulated notch insets ($SAFE: top,bottom,left,right) applied to the $(echo $SIZES | cut -d' ' -f1) play-through"
 } > "$EV/environment.txt"
 
 "$GODOT" --headless --path . --import --audio-driver Dummy > "$TMP/import.log" 2>&1
@@ -62,6 +63,7 @@ grep -E "ERROR|leaked|Aborted" "$TMP/soak.log" | grep -v "V-Sync" && FAILED=1
 
 echo "== Android debug export"
 mkdir -p build
+: > build/.gdignore  # keep Godot from importing exported files as project assets
 NAME="$(basename "$(pwd)")"
 "$GODOT" --headless --path . --audio-driver Dummy --export-debug "Android" "build/$NAME-debug.apk" > "$TMP/android.log" 2>&1
 {

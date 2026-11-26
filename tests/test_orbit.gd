@@ -137,8 +137,8 @@ func test_t04_cast_agrees_with_brute_force_marching() -> void:
 		for k in 36:
 			for dir in [1, -1]:
 				var st := GalaxyGen.tangent_at(p, TAU * float(k) / 36.0, dir, float(p["orbit_r"]))
-				var fast := GalaxyGen.cast(st[0], st[1], p, near_planets, hopper_r, rescue_r)
-				var slow := OrbitFixtures.march(st[0], st[1], p, near_planets, hopper_r, rescue_r)
+				var fast := GalaxyGen.cast(st[0], st[1], p, near_planets, hopper_r, rescue_r, float(t["lost_x"]))
+				var slow := OrbitFixtures.march(st[0], st[1], p, near_planets, hopper_r, rescue_r, float(t["lost_x"]))
 				kinds[fast["type"]] = int(kinds.get(fast["type"], 0)) + 1
 				# a ray that only grazes a circle by less than the marching step may be missed by the march
 				if str(fast["type"]) != str(slow["type"]) or int(fast["planet"]) != int(slow["planet"]):
@@ -257,8 +257,10 @@ func test_missing_everything_uses_fuel_then_ends_the_run() -> void:
 	sim.streak = 4
 	eq(sim.fuel, int(t["start_fuel"]), "starts with the tuned fuel")
 	ok(OrbitFixtures.launch_into_the_void(sim), "launch at nothing")
-	ge(OrbitFixtures.step_until(sim, func() -> bool: return sim.mode == OrbitSim.Mode.RESCUE, 600), 0, "drifting past the rescue radius triggers the rescue jets")
-	near(sim.pos.distance_to(sim.current()["pos"]), float(t["rescue_radius"]), 0.01, "exactly at the rescue radius")
+	ge(OrbitFixtures.step_until(sim, func() -> bool: return sim.mode == OrbitSim.Mode.RESCUE, 600), 0, "drifting away triggers the rescue jets")
+	var at_radius := absf(sim.pos.distance_to(sim.current()["pos"]) - float(t["rescue_radius"])) < 0.01
+	var at_edge := absf(absf(sim.pos.x) - float(t["lost_x"])) < 0.01
+	ok(at_radius or at_edge, "exactly at the rescue radius or the edge of the corridor (%s)" % sim.pos)
 	eq(sim.fuel, int(t["start_fuel"]) - 1, "a rescue costs one fuel cell")
 	eq(sim.streak, 0, "and the streak")
 	no(sim.dead, "but not the run")
@@ -280,6 +282,34 @@ func test_missing_everything_uses_fuel_then_ends_the_run() -> void:
 	sim.launch()
 	eq(sim.tick, tick, "a finished run no longer advances")
 	eq(sim.game_overs, 1, "and cannot end twice")
+
+
+func test_a_miss_is_called_at_the_corridor_edge_or_the_rescue_radius() -> void:
+	var t := OrbitFixtures.tuning()
+	var g := OrbitFixtures.chain([["mossball", 0, 0]])
+	var sideways := 0
+	var lengthways := 0
+	for k in 72:
+		var sim := OrbitFixtures.sim_on(g)
+		sim.fuel = 1
+		for i in k * 3:
+			sim.step()
+		var seen := sim.preview()
+		eq(str(seen["type"]), "lost", "nothing to hit: every launch is a miss")
+		sim.launch()
+		var ticks := OrbitFixtures.step_until(sim, func() -> bool: return sim.mode == OrbitSim.Mode.RESCUE, 600)
+		ge(ticks, 0, "the miss is called")
+		le(float(ticks) * OrbitSim.DT, float(t["rescue_radius"]) / float(sim.current()["launch_speed"]) + 0.05, "never later than the rescue radius allows")
+		if absf(absf(sim.pos.x) - float(t["lost_x"])) < 0.01:
+			sideways += 1
+			lt(sim.pos.distance_to(sim.current()["pos"]), float(t["rescue_radius"]), "a sideways miss is called early, at the corridor edge")
+		else:
+			lengthways += 1
+			near(sim.pos.distance_to(sim.current()["pos"]), float(t["rescue_radius"]), 0.01, "otherwise at the rescue radius")
+	gt(float(sideways), 20.0, "sideways misses were covered (%d)" % sideways)
+	gt(float(lengthways), 5.0, "and misses along the corridor (%d)" % lengthways)
+	# no planet's gravity field reaches the corridor edge, so the early call never robs a capture
+	gt(float(t["lost_x"]), float(t["corridor_half_width"]) + float(t["sizes"]["large"]) + float(t["ring_orbit_gap"]) + float(t["gravity"]["strong"]["capture_extra"]), "the corridor edge lies beyond every gravity field")
 
 
 func test_practice_rescues_are_free() -> void:

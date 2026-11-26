@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Orbit Hopper icon: an astronaut leaving a thick blue orbit along its tangent towards the next little world. Original artwork. -->
+  <defs><radialGradient id="neb" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#C6AAFF" stop-opacity="0.42"/><stop offset="1" stop-color="#C6AAFF" stop-opacity="0"/></radialGradient>
+  <radialGradient id="neb2" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#7DD5FF" stop-opacity="0.22"/><stop offset="1" stop-color="#7DD5FF" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1024" height="1024" fill="#101629"/>
+  <circle cx="800" cy="330" r="520" fill="url(#neb)"/><circle cx="170" cy="150" r="380" fill="url(#neb2)"/>
+  <g fill="#F4F7FF"><circle cx="90" cy="120" r="6"/><circle cx="300" cy="70" r="4"/><circle cx="930" cy="560" r="6"/><circle cx="840" cy="760" r="4"/><circle cx="700" cy="930" r="6"/>
+  <circle cx="60" cy="330" r="4"/><circle cx="960" cy="90" r="5"/><circle cx="760" cy="420" r="4"/><circle cx="880" cy="940" r="4"/><circle cx="200" cy="250" r="3"/></g>
+  <circle cx="560" cy="100" r="118" fill="#C6AAFF" opacity="0.12"/>
+  <circle cx="560" cy="100" r="118" fill="none" stroke="#C6AAFF" stroke-width="10" stroke-dasharray="30 22" opacity="0.85"/>
+  <circle cx="560" cy="100" r="74" fill="#070B17"/><circle cx="560" cy="100" r="62" fill="#F8C66C"/>
+  <path d="M506 82 A62 62 0 0 1 614 82 L610 108 A80 80 0 0 0 510 108 Z" fill="#F0B63F"/>
+  <circle cx="380" cy="660" r="320" fill="none" stroke="#070B17" stroke-width="44"/>
+  <circle cx="380" cy="660" r="320" fill="none" stroke="#7DD5FF" stroke-width="28"/>
+  <circle cx="380" cy="660" r="212" fill="#070B17"/><circle cx="380" cy="660" r="194" fill="#7BC98A"/>
+  <g fill="#4E9E6B"><ellipse cx="310" cy="600" rx="70" ry="46"/><ellipse cx="352" cy="574" rx="40" ry="28"/><ellipse cx="460" cy="720" rx="66" ry="44"/><ellipse cx="494" cy="694" rx="36" ry="26"/><ellipse cx="300" cy="760" rx="44" ry="30"/></g>
+  <path d="M214 620 A172 172 0 0 1 330 500" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" opacity="0.45"/>
+  <g fill="#F8C66C" stroke="#070B17" stroke-width="7"><circle cx="352" cy="236" r="15"/><circle cx="400" cy="188" r="15"/><circle cx="448" cy="140" r="15"/></g>
+  <g transform="translate(266 322) rotate(-45) scale(10.5)">
+    <path d="M-11 -3.5 L-11 3.5 L-25 0 Z" fill="#F8C66C"/><path d="M-11 -2 L-11 2 L-18.5 0 Z" fill="#F4F7FF"/>
+    <rect x="-10.5" y="-6.5" width="8" height="13" rx="3" fill="#070B17"/><rect x="-9.2" y="-5.2" width="5.5" height="10.4" rx="2" fill="#C6AAFF"/>
+    <g stroke-linecap="round"><line x1="-5" y1="3.2" x2="-11.5" y2="6.4" stroke="#070B17" stroke-width="5.6"/><line x1="-5" y1="3.2" x2="-11.5" y2="6.4" stroke="#F4F7FF" stroke-width="3"/>
+    <line x1="-5" y1="-3.2" x2="-11.5" y2="-6.4" stroke="#070B17" stroke-width="5.6"/><line x1="-5" y1="-3.2" x2="-11.5" y2="-6.4" stroke="#F4F7FF" stroke-width="3"/>
+    <line x1="-5.5" y1="0" x2="2" y2="0" stroke="#070B17" stroke-width="13"/><line x1="-5.5" y1="0" x2="2" y2="0" stroke="#F4F7FF" stroke-width="10.2"/></g>
+    <circle cx="4.5" cy="0" r="8.6" fill="#070B17"/><circle cx="4.5" cy="0" r="7" fill="#F4F7FF"/>
+    <ellipse cx="6.6" cy="0" rx="3.6" ry="4.8" fill="#070B17"/><ellipse cx="6.8" cy="0" rx="2.6" ry="3.8" fill="#7DD5FF"/><circle cx="7.6" cy="-1.6" r="1" fill="#FFFFFF" opacity="0.85"/>
+  </g>
+</svg>

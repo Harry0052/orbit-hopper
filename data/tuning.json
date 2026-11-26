@@ -14,6 +14,7 @@
 	"snap_damping": 13.0,
 	"snap_max_inward_speed": 260.0,
 	"rescue_radius": 520.0,
+	"lost_x": 278.0,
 	"rescue_seconds": 0.7,
 	"start_fuel": 1,
 	"max_fuel": 3,
